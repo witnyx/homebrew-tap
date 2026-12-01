@@ -41,8 +41,10 @@ class Witnyx < Formula
   on_macos do
     depends_on arch: :arm64
 
-    url "$base/witnyx-macos-arm64"
-    sha256 "$macos_arm"
+    on_arm do
+      url "$base/witnyx-macos-arm64"
+      sha256 "$macos_arm"
+    end
   end
 
   on_linux do

@@ -8,8 +8,10 @@ class Witnyx < Formula
   on_macos do
     depends_on arch: :arm64
 
-    url "https://github.com/witnyx/witnyx/releases/download/v9.8.7/witnyx-macos-arm64"
-    sha256 "3333333333333333333333333333333333333333333333333333333333333333"
+    on_arm do
+      url "https://github.com/witnyx/witnyx/releases/download/v9.8.7/witnyx-macos-arm64"
+      sha256 "3333333333333333333333333333333333333333333333333333333333333333"
+    end
   end
 
   on_linux do
