@@ -34,6 +34,8 @@ jobs:
           git -C "$RUNNER_TEMP/tap" add Formula/witnyx.rb
           git -C "$RUNNER_TEMP/tap" -c user.name=ci -c user.email=ci@witnyx.dev commit -q -m formula
           brew tap witnyx-ci/tap "$RUNNER_TEMP/tap"
+          # Homebrew 6 loads only trusted taps; this local test tap is ours.
+          brew trust witnyx-ci/tap
           brew style witnyx-ci/tap/witnyx
           brew audit --strict --formula witnyx-ci/tap/witnyx
 
@@ -57,6 +59,8 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Linux ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
           brew tap witnyx-ci/tap "$GITHUB_WORKSPACE"
+          # Homebrew 6 loads only trusted taps; this local test tap is ours.
+          brew trust witnyx-ci/tap
           brew install witnyx-ci/tap/witnyx
           brew test witnyx-ci/tap/witnyx
           witnyx version
