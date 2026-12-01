@@ -35,7 +35,6 @@ cat <<EOF
 class Witnyx < Formula
   desc "Release security check for SBOMs: exploited vulnerabilities and end of life"
   homepage "https://witnyx.dev"
-  version "$version"
   license "Apache-2.0"
 
   on_macos do
