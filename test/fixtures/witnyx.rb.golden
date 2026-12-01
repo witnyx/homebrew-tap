@@ -1,0 +1,46 @@
+# Written by scripts/render-formula.sh from the SHA256SUMS of Witnyx 9.8.7. Do not edit by hand.
+class Witnyx < Formula
+  desc "Release security check for SBOMs: exploited vulnerabilities and end of life"
+  homepage "https://witnyx.dev"
+  version "9.8.7"
+  license "Apache-2.0"
+
+  on_macos do
+    depends_on arch: :arm64
+
+    url "https://github.com/witnyx/witnyx/releases/download/v9.8.7/witnyx-macos-arm64"
+    sha256 "3333333333333333333333333333333333333333333333333333333333333333"
+  end
+
+  on_linux do
+    on_intel do
+      url "https://github.com/witnyx/witnyx/releases/download/v9.8.7/witnyx-linux-x64"
+      sha256 "1111111111111111111111111111111111111111111111111111111111111111"
+    end
+    on_arm do
+      url "https://github.com/witnyx/witnyx/releases/download/v9.8.7/witnyx-linux-arm64"
+      sha256 "2222222222222222222222222222222222222222222222222222222222222222"
+    end
+  end
+
+  resource "license" do
+    url "https://github.com/witnyx/witnyx/releases/download/v9.8.7/LICENSE"
+    sha256 "7777777777777777777777777777777777777777777777777777777777777777"
+  end
+
+  resource "notice" do
+    url "https://github.com/witnyx/witnyx/releases/download/v9.8.7/NOTICE"
+    sha256 "8888888888888888888888888888888888888888888888888888888888888888"
+  end
+
+  def install
+    bin.install Dir["witnyx-*"].first => "witnyx"
+    resource("license").stage { prefix.install "LICENSE" }
+    resource("notice").stage { prefix.install "NOTICE" }
+  end
+
+  test do
+    assert_match "witnyx #{version}", shell_output("#{bin}/witnyx version --cache-dir #{testpath}/cache")
+    assert_match "https://witnyx.dev/schemas/report/v1.json", shell_output("#{bin}/witnyx schema report")
+  end
+end

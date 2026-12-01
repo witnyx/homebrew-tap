@@ -1,0 +1,62 @@
+# Every push and pull request: test the formula writer against its golden file and lint a formula it writes with
+# Homebrew's own style and audit checks. Once the repository is public and has a formula (the first release writes
+# it), also install the formula from this commit and run its test block on Linux and macOS. Linux only while
+# private (spec D23).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the formula writer
+        run: |
+          shellcheck scripts/*.sh test/*.sh
+          bash test/render-formula.test.sh
+      - name: Lint a formula the writer makes
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          mkdir -p "$RUNNER_TEMP/tap/Formula"
+          bash scripts/render-formula.sh 9.8.7 test/fixtures/SHA256SUMS > "$RUNNER_TEMP/tap/Formula/witnyx.rb"
+          git -C "$RUNNER_TEMP/tap" init -q -b main
+          git -C "$RUNNER_TEMP/tap" -c user.name=ci -c user.email=ci@witnyx.dev commit -q --allow-empty -m init
+          git -C "$RUNNER_TEMP/tap" add Formula/witnyx.rb
+          git -C "$RUNNER_TEMP/tap" -c user.name=ci -c user.email=ci@witnyx.dev commit -q -m formula
+          brew tap witnyx-ci/tap "$RUNNER_TEMP/tap"
+          brew style witnyx-ci/tap/witnyx
+          brew audit --strict --formula witnyx-ci/tap/witnyx
+
+  install:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Look for the formula
+        id: formula
+        run: if [ -f Formula/witnyx.rb ]; then echo present=true; else echo present=false; fi >> "$GITHUB_OUTPUT"
+      - name: Install the formula from this commit and run its test
+        if: steps.formula.outputs.present == 'true'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
+          brew tap witnyx-ci/tap "$GITHUB_WORKSPACE"
+          brew install witnyx-ci/tap/witnyx
+          brew test witnyx-ci/tap/witnyx
+          witnyx version
