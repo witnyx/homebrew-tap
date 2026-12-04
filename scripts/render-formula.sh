@@ -35,15 +35,14 @@ cat <<EOF
 class Witnyx < Formula
   desc "Release security check for SBOMs: exploited vulnerabilities and end of life"
   homepage "https://witnyx.dev"
+  # The macOS binary is the formula's own URL, so every platform reads one. An Intel Mac then stops at the arm64
+  # requirement below with a clear message, instead of "formula requires at least a URL".
+  url "$base/witnyx-macos-arm64"
+  sha256 "$macos_arm"
   license "Apache-2.0"
 
   on_macos do
     depends_on arch: :arm64
-
-    on_arm do
-      url "$base/witnyx-macos-arm64"
-      sha256 "$macos_arm"
-    end
   end
 
   on_linux do
