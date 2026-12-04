@@ -23,6 +23,11 @@ if command -v ruby >/dev/null 2>&1; then
     "$(bash "$root/scripts/render-formula.sh" 9.8.7 "$root/test/fixtures/SHA256SUMS" | ruby -c 2>&1)"
 fi
 
+# Every platform must find a URL: Homebrew stops an Intel Mac with "formula requires at least a URL" otherwise,
+# before it can say that the formula needs Apple silicon.
+check 'the formula has a URL outside any platform block' '1' \
+  "$(bash "$root/scripts/render-formula.sh" 9.8.7 "$root/test/fixtures/SHA256SUMS" | grep -c '^  url ')"
+
 check 'a pre-release version is refused' 'render-formula: 1.0.0-rc.1 is not a plain X.Y.Z version' \
   "$(bash "$root/scripts/render-formula.sh" 1.0.0-rc.1 "$root/test/fixtures/SHA256SUMS" 2>&1)"
 

@@ -37,7 +37,9 @@ jobs:
           # Homebrew 6 loads only trusted taps; this local test tap is ours.
           brew trust witnyx-ci/tap
           brew style witnyx-ci/tap/witnyx
-          brew audit --strict --formula witnyx-ci/tap/witnyx
+          # Every OS and architecture: an Intel Mac once got "formula requires at least a URL" (audit 2026-12-02).
+          brew audit --strict --os=all --arch=all --formula witnyx-ci/tap/witnyx
+          brew readall --os=all --arch=all witnyx-ci/tap
 
   install:
     if: ${{ !github.event.repository.private }}
