@@ -1,4 +1,4 @@
-# Written by scripts/render-formula.sh from the SHA256SUMS of Witnyx 0.2.0. Do not edit by hand.
+# Written by scripts/render-formula.sh from the SHA256SUMS of Witnyx 0.3.0. Do not edit by hand.
 class Witnyx < Formula
   desc "Release security check for SBOMs: exploited vulnerabilities and end of life"
   homepage "https://witnyx.dev"
@@ -8,29 +8,29 @@ class Witnyx < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/witnyx/witnyx/releases/download/v0.2.0/witnyx-macos-arm64"
-      sha256 "e87a44eeff1524805ea31d5ff232380c75d561f5d5efefb0f0ccc463aedad104"
+      url "https://github.com/witnyx/witnyx/releases/download/v0.3.0/witnyx-macos-arm64"
+      sha256 "cd9924a2bda9b20fdb04e4b9722f2bccebfe02843dde379a2972343260fc1b8e"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/witnyx/witnyx/releases/download/v0.2.0/witnyx-linux-x64"
-      sha256 "304b35aa75b7c1b28ad207f0cb2c13177eeef111937da6d88f0512e5a9a7a29c"
+      url "https://github.com/witnyx/witnyx/releases/download/v0.3.0/witnyx-linux-x64"
+      sha256 "3efea0bd9c699e967002de2579468b44f1c2cb87d1065821bdb5df374e1035a3"
     end
     on_arm do
-      url "https://github.com/witnyx/witnyx/releases/download/v0.2.0/witnyx-linux-arm64"
-      sha256 "c18084301f52363e3820071bca939bd45ee672c99b7b78252a6045f46c3996b8"
+      url "https://github.com/witnyx/witnyx/releases/download/v0.3.0/witnyx-linux-arm64"
+      sha256 "f9d8708abfae96e339ccfceaa7d306d14e0f8c8b22081faf9ff2aaa75de47963"
     end
   end
 
   resource "license" do
-    url "https://github.com/witnyx/witnyx/releases/download/v0.2.0/LICENSE"
+    url "https://github.com/witnyx/witnyx/releases/download/v0.3.0/LICENSE"
     sha256 "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   end
 
   resource "notice" do
-    url "https://github.com/witnyx/witnyx/releases/download/v0.2.0/NOTICE"
+    url "https://github.com/witnyx/witnyx/releases/download/v0.3.0/NOTICE"
     sha256 "01736a75e816288212c047ba7328a026f433cf7074698cf401fa1e3234acf8cb"
   end
 
