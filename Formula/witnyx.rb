@@ -1,11 +1,11 @@
-# Written by scripts/render-formula.sh from the SHA256SUMS of Witnyx 0.5.0. Do not edit by hand.
+# Written by scripts/render-formula.sh from the SHA256SUMS of Witnyx 0.6.0. Do not edit by hand.
 class Witnyx < Formula
   desc "Release security check for SBOMs: exploited vulnerabilities and end of life"
   homepage "https://witnyx.dev"
   # The macOS binary is the formula's own URL, so every platform reads one. An Intel Mac then stops at the arm64
   # requirement below with a clear message, instead of "formula requires at least a URL".
-  url "https://github.com/witnyx/witnyx/releases/download/v0.5.0/witnyx-macos-arm64"
-  sha256 "38302b22c7f39c5d2a6ad096337acbc418423f730cbc508666f816313e07b66f"
+  url "https://github.com/witnyx/witnyx/releases/download/v0.6.0/witnyx-macos-arm64"
+  sha256 "732eb3a00a208ba2cd83199262a320bae517e5689e26ced7620d2e42c2109442"
   license "Apache-2.0"
 
   on_macos do
@@ -14,22 +14,22 @@ class Witnyx < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/witnyx/witnyx/releases/download/v0.5.0/witnyx-linux-x64"
-      sha256 "2f8426bd71771981a557d3e4a2e8f7bcb96af9a253dcdc008b4eb04c23d7d601"
+      url "https://github.com/witnyx/witnyx/releases/download/v0.6.0/witnyx-linux-x64"
+      sha256 "b2cbe655c86338ebf12550ae4640637fdec1726a3709a187e196e568db3cc9ca"
     end
     on_arm do
-      url "https://github.com/witnyx/witnyx/releases/download/v0.5.0/witnyx-linux-arm64"
-      sha256 "d0f16630035c129e8df68f894d5d56878639a332cf65815c80136b0d24f83dca"
+      url "https://github.com/witnyx/witnyx/releases/download/v0.6.0/witnyx-linux-arm64"
+      sha256 "e5f93a044c9e2ba926d0d9cbc229131d04bccbe12524d4c7375ec723fb4ae103"
     end
   end
 
   resource "license" do
-    url "https://github.com/witnyx/witnyx/releases/download/v0.5.0/LICENSE"
+    url "https://github.com/witnyx/witnyx/releases/download/v0.6.0/LICENSE"
     sha256 "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   end
 
   resource "notice" do
-    url "https://github.com/witnyx/witnyx/releases/download/v0.5.0/NOTICE"
+    url "https://github.com/witnyx/witnyx/releases/download/v0.6.0/NOTICE"
     sha256 "eac5d9308e2e6efb888b376daec800d0870645a87c14841a200deb5affa75586"
   end
 
